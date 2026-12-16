@@ -1,0 +1,25 @@
+# Python
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+*.tsbuildinfo
+
+# Secrets
+.env
+
+# Runtime data and downloaded models (recreated on first run)
+backend/storage/
+backend/models/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Video recording intermediates
+docs/video/work/

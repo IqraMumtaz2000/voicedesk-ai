@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VoiceDesk AI — Voice Receptionist</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">V</div>
+      <div>
+        <h1>VoiceDesk AI</h1>
+        <p id="clinic-name">AI voice receptionist</p>
+      </div>
+    </div>
+    <div class="chips" id="status-chips" aria-live="polite"></div>
+  </header>
+
+  <main class="layout">
+    <section class="card phone" aria-label="Phone">
+      <h2>Call the clinic</h2>
+      <p class="muted">Press the button and speak naturally. You can interrupt the receptionist at any time.</p>
+      <div class="phase" id="phase" data-phase="idle">
+        <div class="ring"><div class="dot"></div></div>
+        <span id="phase-label">Ready</span>
+      </div>
+      <div class="meter" aria-hidden="true"><div id="mic-level"></div></div>
+      <button id="call-button" class="call-button" data-state="idle">Start call</button>
+      <form id="text-form" class="text-form">
+        <input id="text-input" type="text" maxlength="500" placeholder="No microphone? Type what the caller says…"
+               aria-label="Type caller message" disabled />
+        <button type="submit" id="text-send" disabled>Send</button>
+      </form>
+      <p class="error" id="phone-error" role="alert"></p>
+      <dl class="latency" id="latency"></dl>
+    </section>
+
+    <section class="card transcript-card" aria-label="Live transcript">
+      <div class="card-head">
+        <h2>Live transcript</h2>
+        <span class="muted" id="engine-label"></span>
+      </div>
+      <div class="transcript" id="transcript">
+        <p class="empty">The conversation will appear here.</p>
+      </div>
+    </section>
+
+    <section class="card side" aria-label="Agent activity">
+      <h2>Agent tools</h2>
+      <p class="muted small">Every calendar API call the agent makes during the call.</p>
+      <div class="tools" id="tools"><p class="empty">No tool calls yet.</p></div>
+      <h2 class="spaced">Call state</h2>
+      <dl class="state" id="call-state"></dl>
+    </section>
+
+    <section class="card schedule-card" aria-label="Clinic schedule">
+      <div class="card-head">
+        <h2>Clinic calendar <span class="muted small">(read through the Calendar API)</span></h2>
+        <label class="toggle">
+          <input type="checkbox" id="chaos-toggle" />
+          <span>Simulate calendar outage</span>
+        </label>
+      </div>
+      <div class="schedule" id="schedule"></div>
+    </section>
+
+    <section class="card log-card" aria-label="Call log">
+      <div class="card-head">
+        <h2>Call log</h2>
+        <span class="muted small" id="call-stats"></span>
+      </div>
+      <table class="log">
+        <thead><tr><th>Started</th><th>Engine</th><th>Outcome</th><th>Turns</th><th>Interruptions</th></tr></thead>
+        <tbody id="call-log"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

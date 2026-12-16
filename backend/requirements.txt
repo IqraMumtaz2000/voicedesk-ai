@@ -1,0 +1,16 @@
+fastapi[standard]==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+pydantic==2.14.4
+httpx==0.29.0
+python-dotenv==1.2.4
+numpy==2.5.5
+# Speech-to-text: Whisper on ONNX Runtime (runs on the CPU, no GPU needed)
+onnx-asr[cpu,hub]==0.13.0
+onnxruntime==1.32.0
+# Text-to-speech: neural voices
+edge-tts==7.4.2
+# Optional LLM tool-calling brain (any OpenAI-compatible endpoint)
+openai==3.68.0
+# Tests
+pytest==9.2.0
